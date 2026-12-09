@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-dpkg-vendor"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "dpkg-vendor-compatible Debian vendor identification tool"
+upstream = []
+
+[contract]
+provides = ["dpkg-vendor", "sigmaos-dpkg-vendor"]
+depends_on = ["SigmaOS-dpkg-scan"]
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test; 37/37 differential scenarios vs real dpkg-vendor 1.22.6"
+next_milestone = "Dpkg::Vendor::* object hooks parity"
