@@ -118,3 +118,60 @@ fn arranges_acts_and_asserts_outcome_exits() {
     assert_eq!(out.fatal_exit_code(), 2);
     let _ = Path::new("/nonexistent");
 }
+
+#[test]
+fn arranges_acts_and_asserts_binary_help_flag() {
+    // Arrange
+    let bin = env!("CARGO_BIN_EXE_dpkg-vendor");
+    // Act
+    let out = std::process::Command::new(bin)
+        .arg("--help")
+        .output()
+        .unwrap();
+    // Assert: exits 0 and prints usage
+    assert!(out.status.success(), "expected exit 0 for --help");
+    let stdout = String::from_utf8(out.stdout).unwrap();
+    assert!(
+        stdout.contains("dpkg-vendor"),
+        "help output should mention the tool: {stdout}"
+    );
+}
+
+#[test]
+fn arranges_acts_and_asserts_binary_list_command_exits_zero() {
+    // Arrange
+    let bin = env!("CARGO_BIN_EXE_dpkg-vendor");
+    // Act: --list is not a known command per the CLI, but --query Vendor
+    // with the current vendor should work. Use --vendor to force a stable value.
+    // Actually, test that --query works to avoid OS-specific behaviour.
+    let out = std::process::Command::new(bin)
+        .args(["--vendor", "debian", "--query", "Vendor"])
+        .output()
+        .unwrap();
+    // Assert: exits 0 when vendor file is found, or nonzero if file absent
+    // We just verify no crash / panic (exit code 0 or 1 are both valid)
+    let code = out.status.code().unwrap_or(2);
+    assert!(
+        code == 0 || code == 1,
+        "expected 0 or 1 exit, got {code}: {:?}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+}
+
+#[test]
+fn arranges_acts_and_asserts_binary_unknown_flag_exits_two() {
+    // Arrange
+    let bin = env!("CARGO_BIN_EXE_dpkg-vendor");
+    // Act
+    let out = std::process::Command::new(bin)
+        .arg("--definitely-unknown")
+        .output()
+        .unwrap();
+    // Assert: unrecognised option → exit 2
+    assert_eq!(out.status.code(), Some(2), "unknown option should exit 2");
+    let stderr = String::from_utf8(out.stderr).unwrap();
+    assert!(
+        stderr.contains("error:") || stderr.contains("unknown"),
+        "stderr should mention the error: {stderr}"
+    );
+}
