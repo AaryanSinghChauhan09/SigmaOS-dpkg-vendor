@@ -10,9 +10,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** dpkg-vendor-compatible Debian vendor identification tool
 - **Implementation:** Rust crate — 2 source file(s), ~407 LOC
 - **Language:** rust · **Maturity:** Implemented
-- **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** test: expand AAA integration test suite (8 tests total) (2026-12-10)
-- **Working tree:** 1 uncommitted change(s)
+- **Tests:** `tests/` present · **CI workflows:** 1
+- **Last commit:** chore: upgrade SigmaOS-dpkg-vendor to component standard (2026-12-14)
+- **Working tree:** clean
 
 ## Connection status
 
