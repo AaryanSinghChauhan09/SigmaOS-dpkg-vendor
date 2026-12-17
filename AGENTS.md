@@ -31,3 +31,7 @@ cargo fmt --check
   empty vendor name → `default` fallback.
 - Differential-verified: 37/37 scenarios identical vs real
   dpkg-vendor 1.22.6.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dpkg-vendor-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
