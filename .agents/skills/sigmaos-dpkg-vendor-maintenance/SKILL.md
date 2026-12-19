@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dpkg-vendor-maintenance
-description: Maintain SigmaOS-dpkg-vendor (system): dpkg-vendor-compatible Debian vendor identification tool
+description: "Maintain SigmaOS-dpkg-vendor (system): dpkg-vendor-compatible Debian vendor identification tool"
 ---
 
 # SigmaOS-dpkg-vendor Maintenance & Parity Skill
