@@ -12,5 +12,5 @@ depends_on = ["SigmaOS-dpkg-scan"]
 
 [maturity]
 status = "Implemented"
-test_evidence = "cargo test; 37/37 differential scenarios vs real dpkg-vendor 1.22.6"
+test_evidence = "cargo test; 37/37 differential scenarios vs real dpkg-vendor 1.22.6; tests/build-deb.sh PASS"
 next_milestone = "Dpkg::Vendor::* object hooks parity"
