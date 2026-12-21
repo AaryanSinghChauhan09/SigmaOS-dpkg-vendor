@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-dpkg-vendor` code, tests, manifests, 
 | **Category** | Package Management |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "dpkg-vendor", "sigmaos-dpkg-vendor" |
 | **Depends on** | "SigmaOS-dpkg-scan" |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Faithful port of dpkg-vendor 1.22.6
+- **Maturity:** Production-ready for supported option surface
+- **Test Evidence:** 8 cargo tests + 37/37 differential scenarios identical vs real dpkg-vendor 1.22.6
+- **Next Milestone:** Track upstream dpkg changes; extend coverage if new options land
+- **CI Workflows:** .github/workflows/ci.yml
+- **Git State:** `main` @ c0927a7 clean, pushed
 
 ## 3. Rules & Guidelines
 
