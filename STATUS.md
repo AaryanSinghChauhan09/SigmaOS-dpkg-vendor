@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  dpkg-vendor  sigmaos-dpkg-vendor
+- Provides:  `dpkg-vendor`, `sigmaos-dpkg-vendor`
 - Depends on:  SigmaOS-dpkg-scan
 - Interconnect hook: `tools-sigmaos.sh`
 
