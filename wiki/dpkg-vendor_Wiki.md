@@ -6,7 +6,7 @@ dpkg-vendor-compatible Debian vendor identification tool
 
 SigmaOS-dpkg-vendor is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `dpkg-vendor` `sigmaos-dpkg-vendor`
+**Provides:** `dpkg-vendor`, `sigmaos-dpkg-vendor`
 
 **Depends on:** `SigmaOS-dpkg-scan`
 
