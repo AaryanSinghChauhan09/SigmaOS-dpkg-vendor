@@ -50,4 +50,4 @@ it cannot collide with the corresponding Debian package.
 
 ## Depends on
 
-- [SigmaOS-dpkg-scan](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-scan) — dpkg-scanpackages/dpkg-scanbinaries: Packages/Sources index generation
+- [SigmaOS-dpkg-scan](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-scan) — .deb control extraction and deb822 parsing; delegates Packages/Sources index generation to dpkg-scanpackages/dpkg-scansources
