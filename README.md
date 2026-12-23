@@ -47,3 +47,7 @@ it cannot collide with the corresponding Debian package.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## See Also
+
+## Depends on
+
+- [SigmaOS-dpkg-scan](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-scan) — dpkg-scanpackages/dpkg-scanbinaries: Packages/Sources index generation
